@@ -1,0 +1,19 @@
+{% extends 'expenses/base.html' %}
+{% block content %}
+<h2>Expense Report</h2>
+
+<p>Download your report in CSV format:</p>
+<a href="{% url 'download_report' %}" class="btn">Download CSV</a>
+
+<table>
+<tr><th>Date</th><th>Description</th><th>Category</th><th>Amount</th></tr>
+{% for e in expenses %}
+<tr>
+  <td>{{ e.date }}</td>
+  <td>{{ e.description }}</td>
+  <td>{{ e.category }}</td>
+  <td>₹{{ e.amount }}</td>
+</tr>
+{% endfor %}
+</table>
+{% endblock %}
